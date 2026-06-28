@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — Спринт</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="top-bar">
+        <span>г. Владимир, ул. Добросельская, 2а</span>
+        <span><a href="tel:+74922462546">+7 (4922) 46-25-46</a></span>
+    </div>
+
+    <header class="header-main">
+        <a href="index.html" class="logo">
+            <span class="logo-main">СПРИНТ</span>
+            <span class="logo-sub">Рекламно-производственная компания</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="prices.html">Цены</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="contacts.html" class="active">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions">
+            <a href="profile.html" class="btn-icon">Профиль</a>
+            <a href="cart.html" class="btn-icon">Корзина <span class="cart-count">0</span></a>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 class="section-title">Контакты <span class="subtitle">Свяжитесь с нами любым удобным способом</span></h1>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>Наш адрес</h3>
+                <p><strong>600016, Россия, г. Владимир</strong><br>ул. Добросельская, д. 2а<br>(здание ДММ, цокольный этаж)</p>
+                <p><strong>Ориентир:</strong> ост. «Ул. Погодина», с обратной стороны здания ДММ, подъезд без козырька, кнопка «СПРИНТ».</p>
+
+                <h3 style="margin-top:25px;">Телефоны</h3>
+                <p><a href="tel:+74922462546" style="font-size:1.2rem; font-weight:600;">+7 (4922) 46-25-46</a></p>
+
+                <h3 style="margin-top:25px;">Email</h3>
+                <p><a href="mailto:sprint-33@mail.ru">sprint-33@mail.ru</a></p>
+            </div>
+
+            <div class="contact-card">
+                <h3>Режим работы</h3>
+                <p><strong>Выдача заказов:</strong><br>Пн–Пт: 9:00 – 20:00</p>
+                <p><strong>Производство:</strong><br>Пн–Пт: 9:00 – 21:00</p>
+                <p><strong>Суббота, воскресенье:</strong><br>по договоренности</p>
+
+                <h3 style="margin-top:25px;">Мы в соцсетях</h3>
+                <p><a href="https://vk.com/sprint33ushakova" target="_blank">ВКонтакте</a></p>
+                <p><a href="https://ok.ru/sprint33.vladimir" target="_blank">Одноклассники</a></p>
+            </div>
+        </div>
+
+        <!-- ЯНДЕКС.КАРТА С ТОЧКОЙ НА ЗДАНИИ ДММ -->
+        <div class="map-section">
+            <h2 style="margin-bottom:20px; font-size:1.5rem;">Как нас найти</h2>
+            <p style="color:var(--text-light); margin-bottom:20px;">
+                Здание ДММ (Дом Молодёжной Моды). Мы находимся в цокольном этаже, подъезд без козырька с обратной стороны здания. Кнопка «СПРИНТ».
+            </p>
+            <div class="map-wrapper">
+                <!-- ПРАВИЛЬНЫЕ КООРДИНАТЫ ЗДАНИЯ ДММ: 56.152274, 40.457416 -->
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=40.457416%2C56.152274&z=18&pt=40.457416,56.152274,pm2rdm" 
+                        width="100%" 
+                        height="450" 
+                        frameborder="0" 
+                        allowfullscreen="true"
+                        style="border-radius:16px;"></iframe>
+            </div>
+            <div class="map-info-grid">
+                <div class="map-info-card">
+                    <div class="map-info-icon"></div>
+                    <h4>Общественный транспорт</h4>
+                    <p>Остановка «Ул. Погодина» — автобусы и маршрутные такси.</p>
+                </div>
+                <div class="map-info-card">
+                    <div class="map-info-icon"></div>
+                    <h4>На автомобиле</h4>
+                    <p>Со стороны ул. Добросельской, заезд с обратной стороны здания ДММ.</p>
+                </div>
+                <div class="map-info-card">
+                    <div class="map-info-icon"></div>
+                    <h4>Пешком</h4>
+                    <p>От остановки «Ул. Погодина» — обойти здание ДММ, вход с торца.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="footer-logo">СПРИНТ</div>
+                <p>Рекламно-производственная компания с 2010 года.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Контакты</h3>
+                <p>г. Владимир, ул. Добросельская, 2а</p>
+                <p><a href="tel:+74922462546">+7 (4922) 46-25-46</a></p>
+                <p><a href="mailto:sprint-33@mail.ru">sprint-33@mail.ru</a></p>
+            </div>
+            <div class="footer-col">
+                <h3>Меню</h3>
+                <a href="admin.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="prices.html">Прайс-лист</a>
+                <a href="about.html">О нас</a>
+                <a href="profile.html">Личный кабинет</a>
+                <a href="admin.html">Админ-панель</a>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 РК «Спринт»</div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,699 @@
+/* ============================================
+   📱 АДАПТИВНАЯ ВЁРСТКА ДЛЯ САЙТА «СПРИНТ»
+   Подключение ПОСЛЕ styles.css:
+   <link rel="stylesheet" href="responsive.css">
+   ============================================ */
+
+/* ===== БАЗОВЫЕ НАСТРОЙКИ ===== */
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    min-width: 320px;
+    overflow-x: hidden;
+}
+
+img, video, svg, iframe {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ===== КНОПКА БУРГЕР-МЕНЮ (скрыта на десктопе) ===== */
+.burger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 22px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+}
+
+.burger span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: var(--text);
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+.burger.active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+.burger.active span:nth-child(2) {
+    opacity: 0;
+}
+.burger.active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* ============================================
+   💻 ПЛАНШЕТЫ (до 1024px)
+   ============================================ */
+@media (max-width: 1024px) {
+    .header-main {
+        padding: 15px 3%;
+    }
+
+    nav ul {
+        gap: 18px;
+    }
+
+    .hero {
+        padding: 100px 20px 80px;
+    }
+
+    .container {
+        padding: 60px 20px;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 20px;
+    }
+
+    .admin-layout {
+        grid-template-columns: 220px 1fr;
+        gap: 20px;
+    }
+}
+
+/* ============================================
+   📱 БОЛЬШИЕ ТЕЛЕФОНЫ / МАЛЕНЬКИЕ ПЛАНШЕТЫ (до 768px)
+   ============================================ */
+@media (max-width: 768px) {
+    /* === БУРГЕР-МЕНЮ === */
+    .burger {
+        display: flex;
+    }
+
+    .header-main {
+        padding: 12px 16px;
+        gap: 12px;
+    }
+
+    .logo-main {
+        font-size: 22px;
+    }
+
+    .logo-sub {
+        font-size: 9px;
+    }
+
+    /* Навигация — скрыта по умолчанию, выезжает сверху */
+    nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        box-shadow: var(--shadow-lg);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+        z-index: 999;
+    }
+
+    nav.active {
+        max-height: 500px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 0;
+    }
+
+    nav ul li {
+        width: 100%;
+    }
+
+    nav a {
+        display: block;
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--border);
+        font-size: 1rem;
+    }
+
+    nav a::after {
+        display: none;
+    }
+
+    /* Top-bar — компактнее */
+    .top-bar {
+        font-size: 0.75rem;
+        padding: 8px 10px;
+    }
+
+    .top-bar span {
+        display: block;
+        margin: 2px 0;
+    }
+
+    /* === HERO === */
+    .hero {
+        min-height: 500px;
+        padding: 80px 16px 60px;
+        background-attachment: scroll; /* фикс фон тормозит на мобильных */
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 25px;
+    }
+
+    .hero-badge {
+        font-size: 0.75rem;
+        padding: 6px 14px;
+    }
+
+    /* Кнопки в hero — в колонку */
+    .hero-buttons {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+    }
+
+    .hero-buttons .btn-primary,
+    .hero-buttons .btn-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* === HERO-STATS: 2×2 === */
+    .hero-stats {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+        flex-wrap: nowrap !important;
+        margin-top: 30px;
+    }
+
+    .hero-stat {
+        padding: 16px 12px;
+        min-width: 0;
+    }
+
+    .hero-stat .num {
+        font-size: 1.4rem;
+        white-space: normal;
+        line-height: 1.2;
+    }
+
+    .hero-stat .lbl {
+        font-size: 0.7rem;
+        margin-top: 4px;
+    }
+
+    /* === СЕКЦИИ === */
+    .container {
+        padding: 40px 16px;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+        margin-bottom: 30px;
+    }
+
+    .section-title .subtitle {
+        font-size: 0.9rem;
+    }
+
+    /* === КАРТОЧКИ ТОВАРОВ === */
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 14px;
+    }
+
+    .product-info {
+        padding: 14px;
+    }
+
+    .product-title {
+        font-size: 0.95rem;
+    }
+
+    .product-desc {
+        font-size: 0.8rem;
+        margin-bottom: 12px;
+    }
+
+    .product-price {
+        font-size: 1.2rem;
+    }
+
+    /* === ФИЛЬТРЫ === */
+    .filters {
+        padding: 12px;
+        gap: 6px;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-btn {
+        flex-shrink: 0;
+        padding: 8px 14px;
+        font-size: 0.8rem;
+    }
+
+    /* === КОРЗИНА === */
+    .cart-item {
+        grid-template-columns: 70px 1fr;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .cart-item img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .cart-summary {
+        padding: 20px;
+    }
+
+    .cart-total {
+        font-size: 1.3rem;
+        text-align: center;
+    }
+
+    /* === ПРЕИМУЩЕСТВА === */
+    .features {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .feature-card {
+        padding: 25px 20px;
+    }
+
+    /* === INTRO / ABOUT === */
+    .intro-grid,
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .intro-text h2,
+    .about-grid h2 {
+        font-size: 1.5rem;
+    }
+
+    /* === КОНТАКТЫ === */
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .contact-card {
+        padding: 25px;
+    }
+
+    /* === ПРОФИЛЬ === */
+    .profile-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .profile-card {
+        padding: 25px;
+    }
+
+    /* === ПРАЙС-ЛИСТ === */
+    .price-notice {
+        padding: 15px 18px;
+        font-size: 0.88rem;
+    }
+
+    .price-table-wrap {
+        margin: 0 -16px;
+        border-radius: 0;
+    }
+
+    .price-table {
+        font-size: 0.82rem;
+    }
+
+    .price-table th,
+    .price-table td {
+        padding: 10px 12px;
+    }
+
+    /* === КАРТА === */
+    .map-section {
+        padding: 20px;
+        margin-top: 30px;
+    }
+
+    .map-info-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* === АДМИНКА === */
+    .admin-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .admin-sidebar {
+        position: static;
+        padding: 15px;
+    }
+
+    .admin-menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .admin-menu li {
+        padding: 8px 12px;
+        margin: 0;
+        font-size: 0.85rem;
+    }
+
+    .admin-content {
+        padding: 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .stat-card .stat-value {
+        font-size: 1.5rem;
+    }
+
+    .admin-table {
+        font-size: 0.82rem;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 10px 8px;
+    }
+
+    /* === ФУТЕР === */
+    footer {
+        padding: 40px 16px 20px;
+        margin-top: 50px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-col {
+        max-width: 100%;
+    }
+
+    .footer-col h3 {
+        font-size: 0.9rem;
+    }
+
+    /* === ФОРМЫ === */
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        font-size: 16px; /* чтобы iOS не зумил при фокусе */
+    }
+
+    /* === УВЕДОМЛЕНИЯ === */
+    .notification {
+        top: 80px;
+        right: 10px;
+        left: 10px;
+        padding: 12px 16px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ============================================
+   📱 МАЛЕНЬКИЕ ТЕЛЕФОНЫ (до 480px)
+   ============================================ */
+@media (max-width: 480px) {
+    .header-main {
+        padding: 10px 12px;
+    }
+
+    .logo-main {
+        font-size: 20px;
+    }
+
+    .btn-icon {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+
+    .hero {
+        min-height: 450px;
+        padding: 70px 12px 50px;
+    }
+
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.88rem;
+    }
+
+    /* Статистика — 2 колонки, ещё компактнее */
+    .hero-stats {
+        gap: 8px !important;
+    }
+
+    .hero-stat {
+        padding: 12px 8px;
+    }
+
+    .hero-stat .num {
+        font-size: 1.15rem;
+    }
+
+    .hero-stat .lbl {
+        font-size: 0.65rem;
+    }
+
+    .container {
+        padding: 30px 12px;
+    }
+
+    .section-title {
+        font-size: 1.3rem;
+    }
+
+    /* Товары — 2 колонки на узких экранах */
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .product-info {
+        padding: 10px;
+    }
+
+    .product-title {
+        font-size: 0.85rem;
+    }
+
+    .product-desc {
+        display: none; /* скрываем описание на маленьких */
+    }
+
+    .product-price {
+        font-size: 1rem;
+    }
+
+    .btn-add {
+        padding: 10px;
+        font-size: 0.75rem;
+    }
+
+    /* Статистика в админке — 1 колонка */
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .login-box {
+        margin: 40px 12px;
+        padding: 25px 20px;
+    }
+}
+
+/* ============================================
+   📱 ОЧЕНЬ МАЛЕНЬКИЕ ЭКРАНЫ (до 360px)
+   ============================================ */
+@media (max-width: 360px) {
+    .hero h1 {
+        font-size: 1.3rem;
+    }
+
+    .hero-stat .num {
+        font-size: 1rem;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .top-bar {
+        font-size: 0.7rem;
+    }
+}
+
+/* ============================================
+   🖥️ БОЛЬШИЕ ЭКРАНЫ (от 1600px)
+   ============================================ */
+@media (min-width: 1600px) {
+    body {
+        font-size: 16px;
+    }
+
+    .container {
+        max-width: 1500px;
+    }
+
+    .hero h1 {
+        font-size: 4rem;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    }
+}
+
+/* ============================================
+   🎯 УЛУЧШЕНИЯ ДЛЯ СЕНСОРНЫХ УСТРОЙСТВ
+   ============================================ */
+@media (hover: none) and (pointer: coarse) {
+    /* Увеличенные зоны нажатия */
+    a, button, .btn-primary, .btn-secondary, .btn-add, .btn-icon, .filter-btn {
+        min-height: 44px;
+    }
+
+    /* Убираем зависающий hover на тач-устройствах */
+    .product-card:hover,
+    .feature-card:hover,
+    .map-info-card:hover {
+        transform: none;
+    }
+
+    /* Активное состояние при тапе */
+    a:active, button:active, .btn-primary:active, .btn-secondary:active {
+        opacity: 0.8;
+        transform: scale(0.98);
+    }
+}
+
+/* ============================================
+   🔄 АЛЬБОМНАЯ ОРИЕНТАЦИЯ ТЕЛЕФОНА
+   ============================================ */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        min-height: auto;
+        padding: 40px 20px;
+    }
+
+    .hero h1 {
+        font-size: 1.6rem;
+        margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+        margin-bottom: 15px;
+    }
+
+    .hero-stats {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 10px !important;
+    }
+
+    .hero-stat .num {
+        font-size: 1.1rem;
+    }
+}
+
+/* ============================================
+   🖨️ ПЕЧАТЬ СТРАНИЦЫ
+   ============================================ */
+@media print {
+    .top-bar, .header-main, nav, .burger,
+    .hero-buttons, footer, .notification,
+    .btn-primary, .btn-secondary, .btn-add,
+    .btn-icon, .filters, .footer-social {
+        display: none !important;
+    }
+
+    body {
+        font-size: 12pt;
+        color: #000;
+        background: #fff;
+    }
+
+    .hero {
+        background: #f0f0f0 !important;
+        color: #000 !important;
+        padding: 20px;
+    }
+
+    .hero-overlay {
+        display: none;
+    }
+
+    .container {
+        padding: 20px 0;
+    }
+}
+
+/* ============================================
+   🌙 УВАЖЕНИЕ К НАСТРОЙКАМ ПОЛЬЗОВАТЕЛЯ
+   ============================================ */
+/* Уменьшение анимаций для тех, кто отключил их в системе */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .hero {
+        background-image: none;
+        background: var(--secondary);
+    }
+}
+
+/* Тёмная тема (если пользователь предпочитает) */
+@media (prefers-color-scheme: dark) {
+    /* Можно раскомментировать, если захотите тёмную тему:
+    :root {
+        --bg: #0f1724;
+        --text: #e5e7eb;
+        --bg-card: rgba(30,41,59,0.85);
+    }
+    */
+}

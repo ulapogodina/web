@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог — Спринт</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="top-bar">
+        <span>г. Владимир, ул. Добросельская, 2а</span>
+        <span><a href="tel:+74922462546">+7 (4922) 46-25-46</a></span>
+    </div>
+
+    <header class="header-main">
+        <a href="index.html" class="logo">
+            <span class="logo-main">СПРИНТ</span>
+            <span class="logo-sub">Рекламно-производственная компания</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html" class="active">Каталог</a></li>
+                <li><a href="prices.html">Цены</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions">
+            <a href="profile.html" class="btn-icon">Профиль</a>
+            <a href="cart.html" class="btn-icon">Корзина <span class="cart-count">0</span></a>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 class="section-title">Каталог товаров и услуг <span class="subtitle">Широкий спектр рекламной продукции</span></h1>
+        <div class="filters" id="filters"></div>
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="footer-logo">СПРИНТ</div>
+                <p>Рекламно-производственная компания с 2010 года.</p>
+                <div class="footer-social">
+                    <a href="https://vk.com/sprint33ushakova" target="_blank">VK</a>
+                    <a href="https://ok.ru/sprint33.vladimir" target="_blank">OK</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Контакты</h3>
+                <p>г. Владимир, ул. Добросельская, 2а</p>
+                <p><a href="tel:+74922462546">+7 (4922) 46-25-46</a></p>
+                <p><a href="mailto:sprint-33@mail.ru">sprint-33@mail.ru</a></p>
+            </div>
+            <div class="footer-col">
+                <h3>Меню</h3>
+                <a href="admin.html">Главная</a>
+                <a href="prices.html">Прайс-лист</a>
+                <a href="about.html">О нас</a>
+                <a href="contacts.html">Контакты</a>
+                <a href="profile.html">Личный кабинет</a>
+                <a href="admin.html">Админ-панель</a>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 РК «Спринт»</div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+
+    <!-- ВАЖНО: сначала products.js, потом script.js -->
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
